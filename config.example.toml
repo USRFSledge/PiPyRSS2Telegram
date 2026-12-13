@@ -1,0 +1,109 @@
+# rss2telegram configuration
+# Copy to /opt/rss2telegram/config.toml and fill in the blanks.
+# This file contains your bot token: keep it private (chmod 640, see README).
+
+[telegram]
+bot_token = "123456:PASTE-YOUR-TOKEN-FROM-BOTFATHER"
+
+# Your private chat with the bot (a positive number). Used for start-up notes now,
+# and for summaries and alerts in stage two. Leave at 0 to disable.
+# Find it with:  python3 rss2telegram.py --find-ids
+admin_chat_id = 0
+
+
+[settings]
+# All optional; these are the defaults.
+# poll_interval_seconds   = 300
+# jitter_seconds          = 30
+# state_flush_minutes     = 30
+# request_timeout_seconds = 20
+# send_delay_seconds      = 3.5
+# max_new_per_run         = 30
+# state_file              = "/var/lib/rss2telegram/state.json"
+
+# Monitoring (needs admin_chat_id above)
+# timezone             = "Europe/Amsterdam"
+# summary_times        = ["07:30", "12:30", "17:30", "22:00"]   # local time; [] = no summaries
+# alert_after_failures = 3      # failed rounds in a row before you get an alert
+
+
+# ---------------------------------------------------------------------------
+# Channels. The name (after "channels.") is only a label used by the feeds below.
+# chat_id is either "@publicchannelname" or the numeric id (e.g. -1001234567890).
+# The bot must be an administrator of the channel, with permission to post.
+# ---------------------------------------------------------------------------
+
+[channels.nu]
+chat_id = "@CHANGE_ME_nu"
+
+[channels.tweakers]
+chat_id = "@CHANGE_ME_tweakers"
+
+[channels.pzc]
+chat_id = "@CHANGE_ME_pzc"
+
+[channels.hulpdiensten]
+chat_id = -1000000000000
+
+
+# ---------------------------------------------------------------------------
+# Feeds. "channels" is a list, so one feed can go to several channels and
+# several feeds can share one channel.
+# "tag" is optional: a short prefix in front of the title (handy in shared channels).
+# "interval_seconds" is optional: overrides poll_interval_seconds for this feed.
+# "send_existing" is optional: on the feed's FIRST fetch, post what is in the feed right now
+# instead of staying silent. true = everything, a number (e.g. 10) = only the newest 10.
+# Only acts the first time a feed is seen. Remove it afterwards if you like.
+# "exclude" / "include" are optional word lists, matched case-insensitively against the
+# title and the item's categories. exclude = skip the item if any word matches;
+# include = send only items where at least one word matches. Skipped items are not sent.
+# ---------------------------------------------------------------------------
+
+[[feeds]]
+id = "nu"
+name = "NU.nl"
+url = "https://www.nu.nl/rss"
+channels = ["nu"]
+# exclude = ["sport", "voetbal", "formule 1"]     # example: uncomment to filter NU.nl
+
+[[feeds]]
+id = "tweakers"
+name = "Tweakers"
+url = "https://tweakers.net/feeds/nieuws.xml"
+channels = ["tweakers"]
+
+[[feeds]]
+id = "pzc"
+name = "PZC Vlissingen"
+url = "https://www.pzc.nl/vlissingen/rss.xml"
+channels = ["pzc"]
+
+[[feeds]]
+id = "hvz"
+name = "HVZeeland"
+url = "https://www.hvzeeland.nl/rss/nieuws"
+channels = ["hulpdiensten"]
+tag = "#hvzeeland"
+
+[[feeds]]
+id = "112vs"
+name = "112 Vlissingen-Souburg"
+url = "https://www.112vlissingen-souburg.nl/feed/"
+channels = ["hulpdiensten"]
+tag = "#112vlissingen"
+
+[[feeds]]
+id = "zeelandveilig"
+name = "ZeelandVeilig"
+url = "https://www.zeelandveilig.nl/feeds/v1/news"
+channels = ["hulpdiensten"]
+tag = "#zeelandveilig"
+interval_seconds = 1800     # posts about once a month; no need to check every 5 minutes
+
+[[feeds]]
+id = "vrz"
+name = "Veiligheidsregio Zeeland"
+url = "https://www.veiligheidsregiozeeland.nl/feeds/v1/news"
+channels = ["hulpdiensten"]
+tag = "#vrzeeland"
+interval_seconds = 1800

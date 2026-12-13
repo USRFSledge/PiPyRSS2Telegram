@@ -1,0 +1,33 @@
+[Unit]
+Description=RSS to Telegram forwarder
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=rss2telegram
+Group=rss2telegram
+ExecStart=/usr/bin/python3 /opt/rss2telegram/rss2telegram.py --config /opt/rss2telegram/config.toml
+Environment=PYTHONUNBUFFERED=1
+
+# Restart on any exit (also exit code 0 after a bug), but not when stopped via systemctl.
+Restart=always
+RestartSec=30
+TimeoutStopSec=30
+
+# systemd creates /var/lib/rss2telegram, owned by the service user, for the state file.
+StateDirectory=rss2telegram
+
+# Safety cap and sandboxing
+MemoryMax=200M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target
